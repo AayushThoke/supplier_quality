@@ -1,0 +1,475 @@
+{
+  "users": [
+    {
+      "id": "u-sup-1",
+      "name": "Priya Shah",
+      "email": "supplier@demo.com",
+      "password": "supplier123",
+      "role": "Supplier",
+      "supplierId": "sup-001",
+      "title": "Quality Manager",
+      "site": "Houston Valve Systems"
+    },
+    {
+      "id": "u-sqe-1",
+      "name": "Michael Torres",
+      "email": "sqe@demo.com",
+      "password": "sqe123",
+      "role": "SQE",
+      "title": "Supplier Quality Engineer",
+      "site": "North America SQE"
+    },
+    {
+      "id": "u-mgt-1",
+      "name": "Elaine Brooks",
+      "email": "management@demo.com",
+      "password": "manager123",
+      "role": "Management",
+      "title": "Director, Global Supplier Quality",
+      "site": "Enterprise Quality"
+    },
+    {
+      "id": "u-adm-1",
+      "name": "Noah Reed",
+      "email": "admin@demo.com",
+      "password": "admin123",
+      "role": "Admin",
+      "title": "Portal Administrator",
+      "site": "Digital Operations"
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "sup-001",
+      "name": "Houston Valve Systems",
+      "commodity": "Pressure Control Valves",
+      "region": "North America",
+      "risk": "Medium",
+      "score": 88,
+      "ppm": 420,
+      "onTime": 94,
+      "openNcrs": 2,
+      "openScars": 1
+    },
+    {
+      "id": "sup-002",
+      "name": "Gulf Precision Machining",
+      "commodity": "CNC Components",
+      "region": "North America",
+      "risk": "High",
+      "score": 71,
+      "ppm": 1160,
+      "onTime": 83,
+      "openNcrs": 4,
+      "openScars": 2
+    },
+    {
+      "id": "sup-003",
+      "name": "Aberdeen Elastomers",
+      "commodity": "Seals and Elastomers",
+      "region": "EMEA",
+      "risk": "Low",
+      "score": 94,
+      "ppm": 180,
+      "onTime": 98,
+      "openNcrs": 1,
+      "openScars": 0
+    },
+    {
+      "id": "sup-004",
+      "name": "Doha Controls Assembly",
+      "commodity": "Control Systems",
+      "region": "Middle East",
+      "risk": "Medium",
+      "score": 82,
+      "ppm": 530,
+      "onTime": 90,
+      "openNcrs": 2,
+      "openScars": 1
+    }
+  ],
+  "ncrs": [
+    {
+      "id": "NCR-24018",
+      "supplierId": "sup-001",
+      "part": "WFT-VAL-442 Stem Assembly",
+      "severity": "Major",
+      "status": "Supplier Review",
+      "owner": "u-sqe-1",
+      "due": "2026-07-03",
+      "opened": "2026-06-20",
+      "defect": "Dimensional drift on stem shoulder exceeds drawing tolerance by 0.08 mm.",
+      "containment": "Supplier quarantined lot 6A and initiated 100% inspection.",
+      "disposition": "Use-as-is pending SQE review",
+      "scarId": "SCAR-1048"
+    },
+    {
+      "id": "NCR-24021",
+      "supplierId": "sup-002",
+      "part": "WFT-MCH-119 Bearing Housing",
+      "severity": "Critical",
+      "status": "SQE Review",
+      "owner": "u-sqe-1",
+      "due": "2026-06-30",
+      "opened": "2026-06-17",
+      "defect": "Surface finish nonconformance found during receiving inspection.",
+      "containment": "All stock isolated; replacement batch expedited.",
+      "disposition": "Rework",
+      "scarId": "SCAR-1042"
+    },
+    {
+      "id": "NCR-24025",
+      "supplierId": "sup-003",
+      "part": "WFT-ELS-730 Seal Kit",
+      "severity": "Minor",
+      "status": "Open",
+      "owner": "u-sqe-1",
+      "due": "2026-07-11",
+      "opened": "2026-06-27",
+      "defect": "Packaging label revision mismatch.",
+      "containment": "Labels corrected before release.",
+      "disposition": "Accept with correction",
+      "scarId": null
+    },
+    {
+      "id": "NCR-24027",
+      "supplierId": "sup-004",
+      "part": "WFT-CTL-008 Harness",
+      "severity": "Major",
+      "status": "Response",
+      "owner": "u-sqe-1",
+      "due": "2026-07-08",
+      "opened": "2026-06-24",
+      "defect": "Incorrect connector pinout on three inspected assemblies.",
+      "containment": "Supplier sorting WIP and finished goods.",
+      "disposition": "Supplier repair",
+      "scarId": null
+    }
+  ],
+  "scars": [
+    {
+      "id": "SCAR-1042",
+      "ncrId": "NCR-24021",
+      "supplierId": "sup-002",
+      "status": "Root Cause Analysis",
+      "issued": "2026-06-19",
+      "due": "2026-07-12",
+      "risk": "High",
+      "problem": "Repeat surface finish escape from final inspection.",
+      "rootCause": "Preliminary: worn fixture and incomplete operator checklist.",
+      "correctiveAction": "Replace fixture, revise inspection checklist, train second shift.",
+      "evidence": [
+        "Fixture calibration record pending"
+      ],
+      "verification": "Awaiting SQE verification"
+    },
+    {
+      "id": "SCAR-1048",
+      "ncrId": "NCR-24018",
+      "supplierId": "sup-001",
+      "status": "Root Cause Analysis",
+      "issued": "2026-06-20",
+      "due": "2026-07-20",
+      "risk": "High",
+      "problem": "Dimensional drift on stem shoulder exceeds drawing tolerance by 0.08 mm.",
+      "rootCause": "Preliminary: CNC lathe offset mismatch during tool change.",
+      "correctiveAction": "Implement automated program lock and secondary caliper check.",
+      "evidence": [
+        "Caliper calibration cert"
+      ],
+      "verification": "SQE review pending"
+    },
+    {
+      "id": "SCAR-1045",
+      "ncrId": null,
+      "supplierId": "sup-004",
+      "status": "Evidence",
+      "issued": "2026-06-22",
+      "due": "2026-07-18",
+      "risk": "Medium",
+      "problem": "Harness routing deviation detected in field return trend.",
+      "rootCause": "Work instruction images did not match latest engineering routing.",
+      "correctiveAction": "Revise WI, add first-article signoff, perform layered audit.",
+      "evidence": [
+        "WI-CTL-008 Rev F",
+        "Training roster"
+      ],
+      "verification": "Not started"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "ASM-3301",
+      "supplierId": "sup-001",
+      "type": "Annual QMS Assessment",
+      "status": "In Progress",
+      "due": "2026-07-15",
+      "score": 76,
+      "reviewer": "u-sqe-1",
+      "sections": [
+        {
+          "name": "Leadership",
+          "score": 80
+        },
+        {
+          "name": "Process Control",
+          "score": 72
+        },
+        {
+          "name": "Traceability",
+          "score": 78
+        }
+      ]
+    },
+    {
+      "id": "ASM-3302",
+      "supplierId": "sup-002",
+      "type": "Process Capability Audit",
+      "status": "Review",
+      "due": "2026-07-02",
+      "score": 68,
+      "reviewer": "u-sqe-1",
+      "sections": [
+        {
+          "name": "Control Plan",
+          "score": 66
+        },
+        {
+          "name": "MSA",
+          "score": 70
+        },
+        {
+          "name": "SPC",
+          "score": 68
+        }
+      ]
+    },
+    {
+      "id": "ASM-3303",
+      "supplierId": "sup-003",
+      "type": "Remote Surveillance",
+      "status": "Submitted",
+      "due": "2026-07-20",
+      "score": 91,
+      "reviewer": "u-sqe-1",
+      "sections": [
+        {
+          "name": "Documentation",
+          "score": 92
+        },
+        {
+          "name": "Training",
+          "score": 88
+        },
+        {
+          "name": "Calibration",
+          "score": 94
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "DOC-7001",
+      "supplierId": "sup-001",
+      "name": "PPAP Stem Assembly Level 3",
+      "type": "PPAP",
+      "status": "Approved",
+      "owner": "Priya Shah",
+      "updated": "2026-06-18",
+      "size": "2.4 MB"
+    },
+    {
+      "id": "DOC-7002",
+      "supplierId": "sup-002",
+      "name": "Corrective Action Evidence Pack",
+      "type": "SCAR Evidence",
+      "status": "Under Review",
+      "owner": "Gulf Precision Machining",
+      "updated": "2026-06-26",
+      "size": "4.8 MB"
+    },
+    {
+      "id": "DOC-7003",
+      "supplierId": "sup-004",
+      "name": "Harness Work Instruction Rev F",
+      "type": "Work Instruction",
+      "status": "Current",
+      "owner": "Doha Controls Assembly",
+      "updated": "2026-06-23",
+      "size": "1.1 MB"
+    },
+    {
+      "id": "DOC-7004",
+      "supplierId": "sup-003",
+      "name": "ISO 9001 Certificate 2026",
+      "type": "Certificate",
+      "status": "Approved",
+      "owner": "Aberdeen Elastomers",
+      "updated": "2026-05-29",
+      "size": "820 KB"
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "OPP-901",
+      "supplierId": "sup-002",
+      "title": "Reduce bearing housing PPM below 650",
+      "impact": "High",
+      "owner": "u-sqe-1",
+      "status": "Active",
+      "savings": "$185K"
+    },
+    {
+      "id": "OPP-902",
+      "supplierId": "sup-001",
+      "title": "Automate COC upload after lot release",
+      "impact": "Medium",
+      "owner": "u-sup-1",
+      "status": "Planned",
+      "savings": "7 days cycle time"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "nt-1",
+      "userId": "u-sup-1",
+      "title": "NCR-24018 requires supplier response",
+      "body": "Containment and disposition are due July 3.",
+      "read": false,
+      "created": "2026-06-29 09:12"
+    },
+    {
+      "id": "nt-2",
+      "userId": "u-sqe-1",
+      "title": "SCAR-1042 RCA submitted",
+      "body": "Review root cause and request evidence if needed.",
+      "read": false,
+      "created": "2026-06-29 10:04"
+    },
+    {
+      "id": "nt-3",
+      "userId": "u-mgt-1",
+      "title": "High risk supplier trend",
+      "body": "Gulf Precision Machining moved to high risk.",
+      "read": false,
+      "created": "2026-06-28 15:33"
+    },
+    {
+      "id": "nt-4",
+      "userId": "u-adm-1",
+      "title": "New supplier user pending review",
+      "body": "A supplier account was staged for role assignment.",
+      "read": true,
+      "created": "2026-06-27 08:15"
+    }
+  ],
+  "activityLogs": [
+    {
+      "id": "log-1",
+      "actor": "Michael Torres",
+      "action": "Moved NCR-24021 to SQE Review",
+      "at": "2026-06-29 10:22"
+    },
+    {
+      "id": "log-2",
+      "actor": "Priya Shah",
+      "action": "Uploaded PPAP Stem Assembly Level 3",
+      "at": "2026-06-28 14:46"
+    },
+    {
+      "id": "log-3",
+      "actor": "Elaine Brooks",
+      "action": "Reviewed supplier risk dashboard",
+      "at": "2026-06-28 11:03"
+    }
+  ],
+  "analytics": {
+    "qualityTrend": [
+      {
+        "month": "Jan",
+        "ppm": 880,
+        "closed": 18
+      },
+      {
+        "month": "Feb",
+        "ppm": 760,
+        "closed": 22
+      },
+      {
+        "month": "Mar",
+        "ppm": 690,
+        "closed": 25
+      },
+      {
+        "month": "Apr",
+        "ppm": 720,
+        "closed": 21
+      },
+      {
+        "month": "May",
+        "ppm": 610,
+        "closed": 29
+      },
+      {
+        "month": "Jun",
+        "ppm": 540,
+        "closed": 31
+      }
+    ],
+    "riskMix": [
+      {
+        "name": "Low",
+        "value": 1
+      },
+      {
+        "name": "Medium",
+        "value": 2
+      },
+      {
+        "name": "High",
+        "value": 1
+      }
+    ],
+    "workflowAging": [
+      {
+        "name": "Open",
+        "days": 2
+      },
+      {
+        "name": "Supplier Review",
+        "days": 7
+      },
+      {
+        "name": "Response",
+        "days": 5
+      },
+      {
+        "name": "SQE Review",
+        "days": 4
+      },
+      {
+        "name": "Close",
+        "days": 1
+      }
+    ],
+    "supplierScores": [
+      {
+        "name": "Houston Valve",
+        "score": 88
+      },
+      {
+        "name": "Gulf Precision",
+        "score": 71
+      },
+      {
+        "name": "Aberdeen",
+        "score": 94
+      },
+      {
+        "name": "Doha Controls",
+        "score": 82
+      }
+    ]
+  }
+}
